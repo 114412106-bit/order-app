@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>簡易訂餐</title>
+  <style>
+    body { font-family: sans-serif; max-width: 420px; margin: 24px auto; padding: 0 16px; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #ddd; }
+    input { width: 64px; font-size: 16px; padding: 4px; }
+    .total { font-size: 20px; font-weight: bold; margin-top: 16px; }
+    button { margin-top: 12px; width: 100%; padding: 10px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>午餐點餐</h1>
+
+  <div class="item">
+    <span>雞腿便當（100 元）</span>
+    <input type="number" id="q1" value="0" min="0" oninput="calc()">
+  </div>
+  <div class="item">
+    <span>排骨便當（95 元）</span>
+    <input type="number" id="q2" value="0" min="0" oninput="calc()">
+  </div>
+  <div class="item">
+    <span>紅茶（25 元）</span>
+    <input type="number" id="q3" value="0" min="0" oninput="calc()">
+  </div>
+
+  <div class="total">總金額：<span id="total">0</span> 元</div>
+  <button onclick="order()">送出訂單</button>
+  <p id="msg"></p>
+
+  <script>
+    function calc() {
+      const q1 = Number(document.getElementById('q1').value) || 0;
+      const q2 = Number(document.getElementById('q2').value) || 0;
+      const q3 = Number(document.getElementById('q3').value) || 0;
+      document.getElementById('total').textContent = q1 * 100 + q2 * 95 + q3 * 25;
+    }
+    function order() {
+      const total = document.getElementById('total').textContent;
+      document.getElementById('msg').textContent =
+        total === '0' ? '請先選至少一樣餐點。' : `已建立訂單，總共 ${total} 元（示範用，不會真的扣款）。`;
+    }
+  </script>
+</body>
+</html>
